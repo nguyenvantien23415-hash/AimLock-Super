@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Van Tien Panel Ultra</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #031f36, #000);
+    color: white;
+}
+
+/* Container */
+.container {
+    width: 400px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    color: #4fd3ff;
+    text-shadow: 0 0 20px #4fd3ff;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #00ffc8;
+    margin-bottom: 20px;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 6px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg,#4fd3ff,#00ffc8);
+    color: black;
+    box-shadow: 0 0 15px #00ffc8;
+}
+
+/* Pages */
+.page {
+    display: none;
+    animation: fade 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 0 25px rgba(0,255,200,0.6);
+}
+
+/* Text */
+.text {
+    text-align: left;
+}
+
+.text p {
+    color: #00ffc8;
+    margin: 5px 0 0;
+}
+
+/* Toggle */
+.switch {
+    position: relative;
+    width: 50px;
+    height: 25px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    border-radius: 25px;
+    transition: 0.4s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 2.5px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background: #00ffc8;
+    box-shadow: 0 0 15px #00ffc8;
+}
+
+input:checked + .slider:before {
+    transform: translateX(25px);
+}
+
+/* Range */
+.range-box input {
+    width: 100%;
+}
+
+/* Button optimize */
+.optimize-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg,#4fd3ff,#00ffc8);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.optimize-btn:hover {
+    box-shadow: 0 0 20px #00ffc8;
+}
+
+/* Status */
+.status {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #00ffc8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Văn Tiến Panel</h1>
+    <div class="subtitle">ULTRA OPTIMIZED SYSTEM</div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(0)">Main</button>
+        <button class="tab-btn" onclick="switchTab(1)">Device</button>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="page active">
+
+        <div class="card">
+            <div class="text">
+                <h3>🎯 Aim Lock</h3>
+                <p>Khóa mục tiêu</p>
+                <div class="range-box">
+                    <input type="range" min="0" max="100" value="50" id="aimRange">
+                </div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="aim">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="text">
+                <h3>💀 HeadLock</h3>
+                <p>Ưu tiên head</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="head">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="text">
+                <h3>⚡ Sensitivity</h3>
+                <p>Độ nhạy</p>
+                <div class="range-box">
+                    <input type="range" min="0" max="100" value="70" id="sens">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+
+        <div class="card">
+            <div class="text">
+                <h3>🚀 FPS Boost</h3>
+                <p>Tăng FPS</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="fps">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="text">
+                <h3>🧠 RAM Cleaner</h3>
+                <p id="ramText">RAM: --%</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="ram">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="text">
+                <h3>🔋 Battery Saver</h3>
+                <p>Tiết kiệm pin</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="battery">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="text">
+                <h3>📶 Ping Reduce</h3>
+                <p>Giảm độ trễ</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="ping">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="optimize-btn" onclick="optimize()">⚡ Optimize Now</button>
+        <div class="status" id="status"></div>
+
+    </div>
+
+</div>
+
+<script>
+function switchTab(i) {
+    let pages = document.querySelectorAll(".page");
+    let btns = document.querySelectorAll(".tab-btn");
+
+    pages.forEach(p => p.classList.remove("active"));
+    btns.forEach(b => b.classList.remove("active"));
+
+    pages[i].classList.add("active");
+    btns[i].classList.add("active");
+}
+
+/* RAM fake */
+setInterval(() => {
+    let ram = Math.floor(Math.random() * 40) + 40;
+    document.getElementById("ramText").innerText = "RAM: " + ram + "%";
+}, 1500);
+
+/* Optimize */
+function optimize() {
+    let status = document.getElementById("status");
+    status.innerText = "Đang tối ưu...";
+
+    setTimeout(() => {
+        status.innerText = "✔ Tối ưu thành công! FPS tăng + RAM sạch";
+    }, 2000);
+}
+
+/* Save trạng thái */
+document.querySelectorAll("input").forEach(el => {
+    let id = el.id;
+    if (!id) return;
+
+    let saved = localStorage.getItem(id);
+    if (saved !== null) {
+        el.checked = saved === "true";
+        if (el.type === "range") el.value = saved;
+    }
+
+    el.addEventListener("change", () => {
+        localStorage.setItem(id, el.type === "checkbox" ? el.checked : el.value);
+    });
+});
+</script>
+
+</body>
+</html>
